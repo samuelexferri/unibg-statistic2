@@ -1,22 +1,20 @@
 import xarray as xr
 import matplotlib.pyplot as plt
 import numpy as np
-import multiprocess
+
 
 def adjust_var_grid(ds_ammoniaca, ds_temperature, var):
     """
     Adjust grid of input variable layer
     adjust_var_grid("../datasets/CAMS-GLOB-ANT_Glb_0.1x0.1_anthro_nh3_v4.2_monthly_lombardia.nc", "../datasets/temperature.nc", "t2m")
     """
-    ds_ammoniaca = xr.load_dataset(ds_ammoniaca) # Copernicus (0.1°x0.1°)
+    ds_ammoniaca = xr.load_dataset(ds_ammoniaca)  # Copernicus (0.1°x0.1°)
     lat_bounds = slice(44.74, 46.56)
     lon_bounds = slice(8.5, 11.25)
 
-    ammoniaca = ds_ammoniaca.agl.sel(
-        lat=lat_bounds, lon=lon_bounds
-    )
+    ammoniaca = ds_ammoniaca.agl.sel(lat=lat_bounds, lon=lon_bounds)
 
-    ds_temperature = xr.load_dataset(ds_temperature) # Copernicus (0.1°x0.1°)
+    ds_temperature = xr.load_dataset(ds_temperature)  # Copernicus (0.1°x0.1°)
     lat_bounds = slice(46.66, 44.64)  # Invertiti
     lon_bounds = slice(8.5, 11.35)
 
@@ -32,14 +30,17 @@ def adjust_var_grid(ds_ammoniaca, ds_temperature, var):
     ammoniaca_lats = ammoniaca.lat
     ammoniaca_lons = ammoniaca.lon
 
-    coords = [(lat, lon) for lat in lats.to_series() for lon in lons.to_series().tolist()]
-    ammoniaca_coords = [(lat, lon) for lat in ammoniaca_lats.to_series() for lon in ammoniaca_lons.to_series().tolist()]
+    coords = [
+        (lat, lon) for lat in lats.to_series() for lon in lons.to_series().tolist()
+    ]
+    ammoniaca_coords = [
+        (lat, lon)
+        for lat in ammoniaca_lats.to_series()
+        for lon in ammoniaca_lons.to_series().tolist()
+    ]
 
     lats = [coord[0] for coord in coords]
     lons = [coord[1] for coord in coords]
-
-    # plt.scatter(lons, lats, c="r")
-    # plt.scatter(ammoniaca_lons, ammoniaca_lats, c="y")
 
     times = var.time.to_series().tolist()
 
@@ -63,12 +64,6 @@ def adjust_var_grid(ds_ammoniaca, ds_temperature, var):
         coords=[times, ammoniaca.lat, ammoniaca.lon],
         dims=["time", "lat", "lon"],
     )
-    # print(t2m_adjusted)
 
-    print ("Adjusted!")
-
-    # plt.scatter(ammoniaca_lons, ammoniaca_lats, c="y")
-    # plt.scatter(t2m_adjusted.lon, t2m_adjusted.lat, c="b")
-    # plt.show()
-
+    print("Adjusted!")
     return t2m_adjusted
