@@ -1,7 +1,7 @@
 # Statistic II (Dynamic linear models and statistical forecasts)
 
 <p align="center">
-<img src="https://github.com/samuelexferri/unibg-statistic2/blob/master/images/statistic.png" width="200">
+<img src="https://github.com/samuelexferri/unibg-statistic2/blob/main/images/statistic.png" width="200">
 </p>
 
 Statistic II (Dynamic linear models and statistical forecasts) project
