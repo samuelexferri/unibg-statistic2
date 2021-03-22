@@ -5,3 +5,18 @@ datasets/dtr_mon_0.1deg_reg_ens_median_E-OBSv20.0e.nc
 env
 __pycache__
 .DS_Store
+# Base (template)
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+.env
+.env.*
+!.env.example
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.log
